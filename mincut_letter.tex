@@ -1,0 +1,717 @@
+\documentclass[aps,prl,reprint,superscriptaddress,amsmath,amssymb,nofootinbib,balancelastpage]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage{graphicx,booktabs,tikz,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Ao-Xiang Liu},pdftitle={A Minimum-Cut Law for the Partition Rank of Quantum Networks}}
+\definecolor{tealfig}{HTML}{00685E}
+\definecolor{rustfig}{HTML}{AC4624}
+\definecolor{inkfig}{HTML}{15374B}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\proj}[1]{\ket{#1}\!\bra{#1}}
+\newcommand{\prk}{\operatorname{pr}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\id}{\mathbb I}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Free}{\mathcal P}
+\newcommand{\G}{\mathrm{GHZ}}
+\newcommand{\CF}{C_{\mathrm f}}
+\newcommand{\mc}{\mathcal C}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\av}{\mathbb E}
+\newcommand{\brk}{\underline{\operatorname{pr}}}
+\newcommand{\clip}[1]{\left[#1\right]_+}
+\newcommand{\qedmark}{\hfill\(\square\)}
+\setlength{\emergencystretch}{1.1em}
+\begin{document}
+\title{A Minimum-Cut Law for the Partition Rank of Quantum Networks}
+\author{Ao-Xiang Liu}
+\noaffiliation
+\date{Research draft \quad 17 December 2026}
+\begin{abstract}
+A quantum network can carry entanglement across every bipartition. How accurately can a coherent sum of biseparable vectors reproduce it if each term can choose its own cut? We show that for independent GHZ sources of a common local dimension, a single minimum cut already gives the optimal approximation at every partition rank. The proof implements a connectivity-preserving reduction of a hypergraph by a local quantum measurement. We determine exactly what two joint pass probabilities certify about partition rank and its robustness. For a network whose configuration is stored in local quantum registers, we find a sharp asymptotic threshold for approximation. It equals the coherence of formation of the configuration matrix plus the minimum cut of the mean capacities. A biseparable mixture of two pairings can therefore require exponentially large partition rank at any fixed nonzero fidelity. Partial coherence can separate the rates of exact and approximate representation.
+\end{abstract}
+\maketitle
+
+An entanglement source connecting two laboratories admits a direct test of its effective dimension. The largest fidelity achievable with a state of Schmidt rank at most $r$ is the sum of the $r$ largest Schmidt probabilities~\cite{ey,schmidt}. In a network, one can apply this test separately to each division of the laboratories into two groups. This procedure also accommodates classical uncertainty about the division, since fidelity to a pure target is linear in the state being tested~\cite{ct}.
+
+A coherent choice of division changes the question. Two pairings of four sites may each factor across a different cut. Their superposition has only two biseparable terms, yet the Schmidt rank across every cut can be arbitrarily large~\cite{den}. Partition rank counts the least number of such terms~\cite{nas,den}. Denker \emph{et al.} formulated the corresponding overlap optimization and determined its extremal value for three parties at rank two~\cite{den}. The difficulty at higher rank is to control interference between different cuts. Starting with four parties, decompositions across crossing cuts need not admit an orthogonalization preserving those cuts~\cite{den}.
+
+The arrangement of independent sources also governs the entanglement that can be extracted from a network. For products of shared Greenberger--Horne--Zeilinger (GHZ) states, Vrana and Christandl related the asymptotic rate of stochastic GHZ distillation to the smallest cut~\cite{vc}. Noisy networks can exhibit activation of genuine multipartite entanglement when several copies are grouped at the same sites~\cite{noisy,activation}. An approximation problem remains even for a single pure network. A low-rank approximant can use different cuts in the same amplitude, whereas the cut used to quantify the available entanglement is fixed.
+
+We prove that this freedom gives no fidelity advantage for independent maximally entangled sources with dimensions that are powers of a common integer. The result holds for any network topology. It also determines the best certification possible from two coarse measurement statistics. For configurations in coherent superposition, different cuts can become essential. We derive a weighted approximation formula and show how mixing the configurations changes the dimension required at fixed error.
+
+\emph{Partition rank and fidelity.}---An $N$-party vector $X$ has partition rank $\prk X\le r$ if
+\begin{align}
+ X=\sum_{j=1}^r u_{S_j}\otimes v_{\bar S_j}\ ,
+ \label{eq:pr}
+\end{align}
+where each $S_j$ is a nonempty proper subset of the sites. The two factors are arbitrary vectors on their respective groups. All bipartitions are allowed. Restricting the admissible cuts, as in the question at the end of Ref.~\cite{den}, gives a different optimization. We denote the closed convex hull of the corresponding pure states by $\Free_r$. Thus $\Free_1$ is the biseparable set. The closure includes limits of vectors of bounded partition rank. Our fidelity convention is
+\begin{align}
+ \F_r(\rho)=\max_{\sigma\in\Free_r}
+     \norm{\sqrt{\rho}\sqrt{\sigma}}_1^2\ .
+ \label{eq:F}
+\end{align}
+For a pure target $\psi$, we use $\F_r(\psi)$ for the same quantity. Optimizing the scale of the approximant gives $1-\F_r(\psi)=\inf_{\prk X\le r}\norm{\psi-X}^2$. We set $\F_0=0$. All spaces are finite dimensional and logarithms are binary unless indicated.
+
+For $N\ge2$, a hypergraph $H$ has a vertex for each laboratory and an edge $e$ for each source. An edge can meet more than two sites. Each source supplies the normalized state $d^{-1/2}\sum_{a=0}^{d-1}\ket a^{\otimes |e|}$ to its endpoints. The product is denoted by $T_H$. Parallel edges implement dimensions $d^m$. Each site holds all its incident registers. An edge crossing a cut meets both groups, and $\lambda(H)$ counts the crossing edges of a smallest cut, with multiplicity.
+
+\textbf{Theorem 1.} \emph{For any $H$ and integer $d\ge2$, the optimal fidelity is}
+\begin{align}
+ \F_r(T_H)=\min\{1,r/R\},\qquad R=d^{\lambda(H)}\ .
+ \label{eq:pure}
+\end{align}
+\emph{Both partition rank and border partition rank equal $R$.}
+
+A four-site cycle of Bell pairs illustrates the result. Each site holds two qubits. The Schmidt rank across a single-site cut is four, whereas the cut separating opposite pairs has rank sixteen. The optimal fidelities at partition ranks one, two and three are $1/4$, $1/2$ and $3/4$. For a single source shared by all sites, Eq.~\eqref{eq:pure} gives a distance version of the exact diagonal rank formula~\cite{nas}.
+
+\emph{Proof.}---Across a cut meeting $c$ edges the Schmidt probabilities are uniform on $d^c$ entries. Truncation at a minimum cut attains Eq.~\eqref{eq:pure}. For the converse we remove a site $v$ while keeping track of terms in Eq.~\eqref{eq:pr} that would cease to factor after its removal.
+
+Suppose a complete rank-one measurement at $v$ yields normalized vectors $\psi_j$ with probabilities $q_j$ on the remaining sites. For $N\ge3$ and decreasing eigenvalues $\nu_i$ of the reduced state at $v$,
+\begin{align}
+ \F_r(\psi)\le\max_{0\le s\le r}
+ \left(\sum_{i=1}^s\nu_i+\sum_j q_j\F_{r-s}(\psi_j)\right).
+ \label{eq:peel}
+\end{align}
+Indeed, if $s$ summands isolate $v$, the projector $P$ perpendicular to their local vectors at $v$ removes them at the cost
+\begin{align}
+ \norm{\psi-PX}^2
+ &=\norm{P(\psi-X)}^2+\norm{(\id-P)\psi}^2 \notag\\
+ &\le\norm{\psi-X}^2+\sum_{i=1}^s\nu_i\ .
+\end{align}
+Contracting $PX$ with any measurement bra leaves at most $r-s$ terms, each still factored across a nontrivial cut. Completeness bounds the left side below by $\sum_j q_j[1-\F_{r-s}(\psi_j)]$. This proves Eq.~\eqref{eq:peel} without controlling the norms of the individual summands.
+
+The remaining task is to choose the measurement. The splitting-off theorem of B\'erczi \emph{et al.}~\cite{split} allows any site $v$ to be removed while preserving the minimum cut between every pair of surviving sites. The theorem uses two operations. Edges whose intersection is exactly $\{v\}$ can merge into their union. An edge can also lose its endpoint $v$.
+
+For a merge, the site changes $\ket{i,j}$ to $\ket{i,j-i\bmod d}$ and reads the second register. Subtracting the outcome from the other endpoints of the second edge leaves one shared label. For removal of an endpoint, a Fourier measurement there leaves a phase that another endpoint can cancel. Remote corrections can be deferred. When $v$ becomes isolated all its registers have been measured, giving a complete rank-one measurement. Each output is locally equivalent to the reduced network with minimum cut at least $\lambda(H)$.
+
+The largest eigenvalue at $v$ is at most $1/R$ because the single-site cut contains at least $\lambda(H)$ edges. Starting with Schmidt truncation for two sites, induction in Eq.~\eqref{eq:peel} gives $\F_r\le r/R$. The gap below one for $r<R$ also excludes limiting decompositions. \qedmark
+
+The projection argument applies to a different encoding as well. For a connected unweighted qudit graph state, one register sits at each vertex. A computational measurement of a leaf of a spanning tree preserves connectivity up to known phases~\cite{hein,qudit}. Equation~\eqref{eq:peel} then gives $\F_r=\min(1,r/d)$. The Supplemental Material also treats one-site filtering.
+
+\emph{Certification with two local settings.}---In the first setting all parties measure each register in the computational basis. A run passes if the labels agree on every edge. In the second setting all parties use the Fourier basis. A run passes if every edge has outcome sum zero modulo $d$. The two joint probabilities $z,x$ are evaluated on copies of the same state. No assumption of independent errors enters the test.
+
+The event projectors commute. On each edge the Fourier event projects onto the invariant subspace of the simultaneous cyclic shift, and its intersection with the equal-label subspace is the shared GHZ vector. Hence $z+x-1\le \langle T_H|\rho|T_H\rangle$. Two-setting witnesses for GHZ and graph states have a long history~\cite{toth,ct}. The issue here is which conclusions can be drawn about coherent sums across cuts using only these two numbers.
+
+\textbf{Theorem 2.} \emph{Suppose the network is connected and at least one edge with two or more endpoints omits a site. The pairs $(z,x)$ compatible with $\Free_r$, for $1\le r\le R$, fill exactly}
+\begin{align}
+ 0\le z,x\le 1,\qquad z+x\le 1+r/R\ .
+ \label{eq:poly}
+\end{align}
+\emph{The least generalized robustness against $\Free_r$ compatible with the data is}
+\begin{align}
+ \min_{\rho\mapsto(z,x)}\RR_r(\rho)
+    =\max\{0,(z+x-1)R/r-1\}\ .
+ \label{eq:rob}
+\end{align}
+Here $\RR_r$ is the smallest $s\ge0$ for which $(\rho+s\tau)/(1+s)\in\Free_r$ for some density operator $\tau$~\cite{rob,robk}.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=3.48cm,y=3.48cm,font=\footnotesize]
+\fill[tealfig!9](0,0)rectangle(1,1);
+\fill[tealfig!24](.25,1)--(1,.25)--(1,1)--cycle;
+\fill[tealfig!47](.5,1)--(1,.5)--(1,1)--cycle;
+\fill[tealfig!94](.75,1)--(1,.75)--(1,1)--cycle;
+\foreach \t in {.25,.5,.75}{\draw[white,thick](\t,1)--(1,\t);}
+\draw[inkfig](0,0)rectangle(1,1);
+\foreach \t/\l in {0/0,.5/{0.5},1/1}{
+ \draw (\t,0)--++(0,-.024)node[below]{\l};}
+\foreach \t/\l in {0/0,.5/{0.5},1/1}{\draw(0,\t)--++(-.024,0)node[left]{\l};}
+\node at (.5,-.18) {$z$}; \node at (-.195,.5) {$x$};
+\node[inkfig] at (.39,.40){$1$}; \node[inkfig] at (.68,.70){$2$};
+\node[inkfig] at (.81,.81){$3$}; \node[white] at (.92,.92){$4$};
+\begin{scope}[shift={(1.28,.54)},x=.92cm,y=.92cm]
+\draw[inkfig,line width=1.25pt,double=white,double distance=1.1pt](0,0)rectangle(1.65,1.35);
+\foreach \x/\y/\t in {0/0/D,1.65/0/C,1.65/1.35/B,0/1.35/A}{
+\filldraw[fill=white,draw=inkfig] (\x,\y)circle[radius=7.5pt];
+\node[inkfig]at(\x,\y){$\t$};}
+\node[tealfig]at(.825,.675){$R=4$};
+\node[align=center] at(.825,-.83){Four Bell pairs\\$z+x=1.85$};
+\node[rustfig] at(.825,-1.54){rank $\ge 4$};
+\end{scope}
+\end{tikzpicture}
+\caption{Minimum partition rank compatible with two joint probabilities for a cycle of four Bell pairs. Numbers give the least $r$ such that some compatible state belongs to $\Free_r$. Each boundary belongs to the lower layer. For $z+x=1.85$, the generalized robustness against $\Free_3$ is at least $2/15$.}
+\label{fig:test}
+\end{figure}
+
+To see sharpness, truncate the minimum-cut expansion to $r$ computational labels of the entire crossing register, keeping equal amplitudes. This gives $(1,r/R)$. Fourier transforming the common index on each side in conjugate bases before truncation gives $(r/R,1)$. These states retain all internal edges. The remaining vertices $(0,0),(0,1),(1,0)$ can already be attained by biseparable states using a proper edge to fail one or both checks. Convexity proves Eq.~\eqref{eq:poly}. Theorem 1 bounds the target fidelity of any state in $\Free_r$ by $r/R$, which gives the lower bound in Eq.~\eqref{eq:rob}. Mixing uniformly over all $r$-subsets of Schmidt labels gives a state in $\Free_r$ dominating $(r/R)\proj{T_H}$. Interpolation with the boundary of Eq.~\eqref{eq:poly} proves equality. Figure~\ref{fig:test} illustrates the certification. Retaining more information from the same measurement records may allow stronger tests.
+
+\emph{Switching the sources.}---Each laboratory now holds an orthogonal local register carrying the same configuration $a$. A positive semidefinite matrix $C$ of unit trace determines both the probabilities $p_a=C_{aa}$ and the coherence between alternatives,
+\begin{align}
+ \rho_C=\sum_{a,b} C_{ab}\ket{v_a}\bra{v_b},\qquad
+ \ket{v_a}=\ket a^{\otimes N}T_{H_a}\ .
+ \label{eq:flags}
+\end{align}
+For pure $C$ and independent sources within each branch of common base dimension, put $R_a=d_a^{\lambda(H_a)}$. The fidelity is the sum of the $r$ largest entries of
+\begin{align}
+ \mu=\bigoplus_a (p_a/R_a)^{\times R_a}\ .
+ \label{eq:profile}
+\end{align}
+The superscript denotes repetition. Each branch uses its own minimum cut. The proof applies Eq.~\eqref{eq:peel} with a measurement that reveals no branch information. Capping the entries at the $(r+1)$st largest value gives the full profile from the linear bound (Supplemental Material).
+
+For many copies, taking the minimum and averaging need no longer commute. We allow arbitrary integer edge dimensions $d_e(a)$ in Eq.~\eqref{eq:flags}, with missing edges assigned dimension one. For a cut $S$, the capacity in branch $a$ is $c_S(a)=\sum_{e\in\partial S}\log d_e(a)$. The coherence of formation $\CF(C)$ in the configuration basis is the minimum mean Shannon entropy of the label distributions in a pure-state decomposition of $C$~\cite{wy}. Here $C$ specifies the encoded state before the payload is attached. Tracing out the payload can reduce the coherence of the flags. Copies are grouped at the same fixed $N$ laboratories.
+
+\textbf{Theorem 3.} \emph{For $r_n=\lfloor 2^{nu}\rfloor$, $u\ge0$, the threshold for $\F_{r_n}(\rho_C^{\otimes n})$ is}
+\begin{align}
+ u_*=\CF(C)+\min_S\sum_a p_a c_S(a)\ .
+ \label{eq:rate}
+\end{align}
+\emph{Below $u_*$ the fidelity vanishes exponentially. Above $u_*$ it tends to one. The threshold equals the smallest bipartite entanglement cost over all cuts.}
+
+The essential reduction is a comparison with ordinary Schmidt number. If $\F_{r,S}$ denotes the best fidelity with a state of Schmidt number at most $r$ across $S$, then for every $n$,
+\begin{align}
+ \max_S\F_{r,S}\le\F_r
+ \le 2^m\sum_S\F_{r,S}\ ,
+ \label{eq:squeeze}
+\end{align}
+where the target is $\rho_C^{\otimes n}$ and $m$ is the number of distinct endpoint sets. The factor $2^m$ can be omitted for a common base. Indeed, a pure superposition in the support has the profile~\eqref{eq:profile}. Each branch contribution to its best $r$ entries can be assigned to a cut minimizing that branch's capacity. Allowing each cut its own budget $r$ gives the sum in Eq.~\eqref{eq:squeeze}. The fidelity identity for pure-state decompositions~\cite{roof} extends the argument to mixed states. For unequal dimensions, rounding down the combined dimension on each edge to a power of two costs at most a factor two per endpoint set, once for the entire block.
+
+Across a fixed cut, each branch has a uniform Schmidt index of size $2^{c_S(a)}$. A purification of the encoded state gives an observer a quantum state correlated with $a$ and no further information about this index. The best fidelity $\F_{r,S}$ equals the probability of including the correct label and index in a list of $r$ guesses after one measurement of that system. This is a mathematical representation of the optimization over ensembles~\cite{hjw,guess,geom}. It requires no experimental access to a purifying system. The least conditional Shannon entropy of the label and index after measurement is $\CF(C)+\sum_a p_ac_S(a)$. A multiplicative bound on the probability of a correct list gives the strong converse, even for collective measurements. We give the exact exponent in the Supplemental Material. The fixed number of cuts in Eq.~\eqref{eq:squeeze} leaves the exponent unchanged upon minimizing over $S$.
+
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=6.55cm,y=4.05cm,font=\footnotesize]
+\fill[tealfig!8](0,.2)rectangle(.485868,1);
+\fill[inkfig!8](.485868,.2)rectangle(.707107,1);
+\fill[rustfig!6](.707107,.2)rectangle(1,1);
+\foreach \x in {.485868,.707107}{\draw[gray,densely dashed](\x,.2)--(\x,1.12);}
+\foreach \y/\t in {.25/{0.25},.50/{0.50},.75/{0.75},1/{1.00}}{
+\draw[black!18](0,\y)--(1,\y);
+\node[left]at(0,\y){$\t$};}
+\foreach \x/\t in {0/0,.25/{0.25},.5/{0.50},.75/{0.75},1/1}{
+\draw[black!70](\x,.2)--++(0,-.018)node[below]{$\t$};}
+\node at(.5,-.012){Visibility $\eta$};
+\node[rotate=90]at(-.158,.60){Fidelity $\F_r$};
+\draw[black!70](0,1.02)--(0,.2)--(1,.2);
+\node[inkfig] at(.24,1.085){$k=8$};
+\node[inkfig]at(.5965,1.085){$k=9$};
+\node[inkfig]at(.854,1.085){$k=10$};
+\draw[inkfig,solid,line width=.85pt] plot coordinates {(0,1.000000) (0.05,1.000000) (0.1,1.000000) (0.15,1.000000) (0.2,1.000000) (0.25,1.000000) (0.3,1.000000) (0.35,1.000000) (0.4,1.000000) (0.45,1.000000) (0.5,0.999970) (0.55,0.999357) (0.6,0.997859) (0.65,0.995319) (0.7,0.991526) (0.75,0.986178) (0.8,0.978827) (0.85,0.968744) (0.9,0.954349) (0.95,0.932453) (1,0.875000)};
+\fill[inkfig](0,1.000000)circle[radius=.65pt];
+\fill[inkfig](0.05,1.000000)circle[radius=.65pt];
+\fill[inkfig](0.1,1.000000)circle[radius=.65pt];
+\fill[inkfig](0.15,1.000000)circle[radius=.65pt];
+\fill[inkfig](0.2,1.000000)circle[radius=.65pt];
+\fill[inkfig](0.25,1.000000)circle[radius=.65pt];
+\fill[inkfig](0.3,1.000000)circle[radius=.65pt];
+\fill[inkfig](0.35,1.000000)circle[radius=.65pt];
+\fill[inkfig](0.4,1.000000)circle[radius=.65pt];
+\fill[inkfig](0.45,1.000000)circle[radius=.65pt];
+\fill[inkfig](0.5,0.999970)circle[radius=.65pt];
+\fill[inkfig](0.55,0.999357)circle[radius=.65pt];
+\fill[inkfig](0.6,0.997859)circle[radius=.65pt];
+\fill[inkfig](0.65,0.995319)circle[radius=.65pt];
+\fill[inkfig](0.7,0.991526)circle[radius=.65pt];
+\fill[inkfig](0.75,0.986178)circle[radius=.65pt];
+\fill[inkfig](0.8,0.978827)circle[radius=.65pt];
+\fill[inkfig](0.85,0.968744)circle[radius=.65pt];
+\fill[inkfig](0.9,0.954349)circle[radius=.65pt];
+\fill[inkfig](0.95,0.932453)circle[radius=.65pt];
+\fill[inkfig](1,0.875000)circle[radius=.65pt];
+\node[right,inkfig]at(1,0.875){$r{=}8$};
+\draw[tealfig,densely dashed,line width=.85pt] plot coordinates {(0,1.000000) (0.05,0.999285) (0.1,0.997138) (0.15,0.993548) (0.2,0.988497) (0.25,0.981961) (0.3,0.973905) (0.35,0.964289) (0.4,0.953059) (0.45,0.940155) (0.5,0.925502) (0.55,0.909010) (0.6,0.890577) (0.65,0.870081) (0.7,0.847382) (0.75,0.822319) (0.8,0.794708) (0.85,0.764325) (0.9,0.730180) (0.95,0.691019) (1,0.625000)};
+\fill[tealfig](0,1.000000)circle[radius=.65pt];
+\fill[tealfig](0.05,0.999285)circle[radius=.65pt];
+\fill[tealfig](0.1,0.997138)circle[radius=.65pt];
+\fill[tealfig](0.15,0.993548)circle[radius=.65pt];
+\fill[tealfig](0.2,0.988497)circle[radius=.65pt];
+\fill[tealfig](0.25,0.981961)circle[radius=.65pt];
+\fill[tealfig](0.3,0.973905)circle[radius=.65pt];
+\fill[tealfig](0.35,0.964289)circle[radius=.65pt];
+\fill[tealfig](0.4,0.953059)circle[radius=.65pt];
+\fill[tealfig](0.45,0.940155)circle[radius=.65pt];
+\fill[tealfig](0.5,0.925502)circle[radius=.65pt];
+\fill[tealfig](0.55,0.909010)circle[radius=.65pt];
+\fill[tealfig](0.6,0.890577)circle[radius=.65pt];
+\fill[tealfig](0.65,0.870081)circle[radius=.65pt];
+\fill[tealfig](0.7,0.847382)circle[radius=.65pt];
+\fill[tealfig](0.75,0.822319)circle[radius=.65pt];
+\fill[tealfig](0.8,0.794708)circle[radius=.65pt];
+\fill[tealfig](0.85,0.764325)circle[radius=.65pt];
+\fill[tealfig](0.9,0.730180)circle[radius=.65pt];
+\fill[tealfig](0.95,0.691019)circle[radius=.65pt];
+\fill[tealfig](1,0.625000)circle[radius=.65pt];
+\node[right,tealfig]at(1,0.625){$r{=}4$};
+\draw[rustfig,solid,line width=.85pt] plot coordinates {(0,0.750000) (0.05,0.749375) (0.1,0.747498) (0.15,0.744367) (0.2,0.739975) (0.25,0.734314) (0.3,0.727374) (0.35,0.719141) (0.4,0.709603) (0.45,0.698742) (0.5,0.686541) (0.55,0.672986) (0.6,0.658064) (0.65,0.641770) (0.7,0.624115) (0.75,0.605142) (0.8,0.584946) (0.85,0.563725) (0.9,0.541854) (0.95,0.520050) (1,0.500000)};
+\fill[rustfig](0,0.750000)circle[radius=.65pt];
+\fill[rustfig](0.05,0.749375)circle[radius=.65pt];
+\fill[rustfig](0.1,0.747498)circle[radius=.65pt];
+\fill[rustfig](0.15,0.744367)circle[radius=.65pt];
+\fill[rustfig](0.2,0.739975)circle[radius=.65pt];
+\fill[rustfig](0.25,0.734314)circle[radius=.65pt];
+\fill[rustfig](0.3,0.727374)circle[radius=.65pt];
+\fill[rustfig](0.35,0.719141)circle[radius=.65pt];
+\fill[rustfig](0.4,0.709603)circle[radius=.65pt];
+\fill[rustfig](0.45,0.698742)circle[radius=.65pt];
+\fill[rustfig](0.5,0.686541)circle[radius=.65pt];
+\fill[rustfig](0.55,0.672986)circle[radius=.65pt];
+\fill[rustfig](0.6,0.658064)circle[radius=.65pt];
+\fill[rustfig](0.65,0.641770)circle[radius=.65pt];
+\fill[rustfig](0.7,0.624115)circle[radius=.65pt];
+\fill[rustfig](0.75,0.605142)circle[radius=.65pt];
+\fill[rustfig](0.8,0.584946)circle[radius=.65pt];
+\fill[rustfig](0.85,0.563725)circle[radius=.65pt];
+\fill[rustfig](0.9,0.541854)circle[radius=.65pt];
+\fill[rustfig](0.95,0.520050)circle[radius=.65pt];
+\fill[rustfig](1,0.500000)circle[radius=.65pt];
+\node[right,rustfig]at(1,0.500){$r{=}2$};
+\draw[black!65,densely dotted,line width=.85pt] plot coordinates {(0,0.625000) (0.05,0.624500) (0.1,0.622996) (0.15,0.620481) (0.2,0.616940) (0.25,0.612352) (0.3,0.606687) (0.35,0.599907) (0.4,0.591960) (0.45,0.582779) (0.5,0.572276) (0.55,0.560336) (0.6,0.546803) (0.65,0.531467) (0.7,0.514028) (0.75,0.494053) (0.8,0.470874) (0.85,0.443368) (0.9,0.409374) (0.95,0.363419) (1,0.250000)};
+\fill[black!65](0,0.625000)circle[radius=.65pt];
+\fill[black!65](0.05,0.624500)circle[radius=.65pt];
+\fill[black!65](0.1,0.622996)circle[radius=.65pt];
+\fill[black!65](0.15,0.620481)circle[radius=.65pt];
+\fill[black!65](0.2,0.616940)circle[radius=.65pt];
+\fill[black!65](0.25,0.612352)circle[radius=.65pt];
+\fill[black!65](0.3,0.606687)circle[radius=.65pt];
+\fill[black!65](0.35,0.599907)circle[radius=.65pt];
+\fill[black!65](0.4,0.591960)circle[radius=.65pt];
+\fill[black!65](0.45,0.582779)circle[radius=.65pt];
+\fill[black!65](0.5,0.572276)circle[radius=.65pt];
+\fill[black!65](0.55,0.560336)circle[radius=.65pt];
+\fill[black!65](0.6,0.546803)circle[radius=.65pt];
+\fill[black!65](0.65,0.531467)circle[radius=.65pt];
+\fill[black!65](0.7,0.514028)circle[radius=.65pt];
+\fill[black!65](0.75,0.494053)circle[radius=.65pt];
+\fill[black!65](0.8,0.470874)circle[radius=.65pt];
+\fill[black!65](0.85,0.443368)circle[radius=.65pt];
+\fill[black!65](0.9,0.409374)circle[radius=.65pt];
+\fill[black!65](0.95,0.363419)circle[radius=.65pt];
+\fill[black!65](1,0.250000)circle[radius=.65pt];
+\node[right,black!65]at(1,0.250){$r{=}1$};
+\end{tikzpicture}
+\caption{Two copies of the square with one Bell pair per active edge. The upper labels give the exact partition rank $k$ at positive visibility. At $\eta=0$ it is four. Points show the best squared fidelity with $\Free_r$ from a finite list optimization, with lines joining adjacent samples. The shaded intervals follow from the analytic rank thresholds.}
+\label{fig:square}
+\end{figure}
+\emph{Activation in a square.}---The sources in one configuration supply $L\ge1$ Bell pairs on each of $AB$ and $CD$. The other configuration supplies them on $AD$ and $BC$. For
+\begin{align}
+ C=\tfrac12\begin{pmatrix}1&\eta\\ \eta&1\end{pmatrix},
+ \qquad 0\le\eta\le1\ ,
+\end{align}
+each branch is biseparable. A single coherent copy at $\eta=1$ has partition rank two and minimum Schmidt rank $2^{L+1}$. For many copies the cheapest average cut carries $L$ bits. The two-level coherence formula~\cite{wy,wootters} gives
+\begin{align}
+ u_*=L+h_2\left(\frac{1+\sqrt{1-\eta^2}}2\right)\ ,
+ \label{eq:square}
+\end{align}
+where $h_2$ denotes binary entropy. At $\eta=0$ the state is biseparable. If $J$ counts occurrences of the first configuration in $n$ copies, the two adjacent-pair cuts have capacities $2LJ$ and $2L(n-J)$. Reading the orthogonal flags is optimal in this case and gives
+\begin{align}
+ \F_r(\rho_0^{\otimes n})
+   =\av_{J\sim{\rm Bin}(n,1/2)}
+     \min\{1,r\,2^{-2L\min(J,n-J)}\}\ .
+ \label{eq:squarefinite}
+\end{align}
+Here $\rho_0$ denotes the state at $\eta=0$. For two copies with $L=1$ the best biseparable fidelity is $5/8$. The exact partition rank at zero error is $2^{2L\lfloor n/2\rfloor}$, whereas at any fixed fidelity strictly between zero and one, a smaller exponent than $L$ is impossible. The gain comes from pooling complementary pairings at the same laboratories.
+
+
+The dependence on visibility is already instructive for two copies. The two constant words have minimum-cut rank one, and the two words with distinct matchings have rank $D=2^{2L}$. The rank of each pure ensemble member is the sum of the ranks of the words in its support, by Eq.~\eqref{eq:profile}. Thus the least layer $k$ containing $\rho_C^{\otimes 2}$ is found by decomposing $C^{\otimes2}$ into positive matrices of bounded support weight. Related unweighted decompositions arise in zero-error coherence cost~\cite{yue}.
+With $\eta_a=\sqrt{\sqrt5-2}$ and $\eta_b=1/\sqrt2$, we obtain
+\begin{align}
+ k=\begin{cases}
+ D,&\eta=0,\\
+ 2D,&0<\eta\le\eta_a,\\
+ 2D+1,&\eta_a<\eta\le\eta_b,\\
+ 2D+2,&\eta_b<\eta\le1 .
+ \end{cases}
+ \label{eq:steps}
+\end{align}
+Any nonzero visibility couples the two words of weight $D$, forcing their simultaneous occurrence in a pure component. At budget $2D$ the allowed triples depend on the weights, giving $\eta_a$. At $2D+1$ every triple is allowed. The latter threshold $\eta_b$ coincides with the known condition for excluding one of four pure states~\cite{pbr,exclude,anti}. For $L=1$ and $\eta=1/2$, the exact rank is nine, but rank eight already attains fidelity $\simeq 0.99997017$ (Fig.~\ref{fig:square}).
+
+This separation persists on the exponential scale. Let $k_n$ be the least layer containing $n$ copies exactly. For every $0<\eta<1$,
+\begin{align}
+ \liminf_{n\to\infty}\frac{\log k_n}n
+ \ge L+\log(1+\eta)>u_* .
+ \label{eq:mainzero}
+\end{align}
+The lower bound is tight for $\eta=2^{1/b}-1$, $b=2,3,\ldots$ (Supplemental Material). For $L=1$ and $\eta=\sqrt2-1$, the exact rate is $1.5$ bits per copy. Allowing any fixed positive infidelity below one lowers it to $1.26437$ bits per copy to five decimal places.
+
+\emph{Discussion.}---For independent shared labels a minimum cut determines the entire single-copy approximation curve. With fluctuating configurations, a different cut in each amplitude can matter at one copy. For a fixed number of sites this advantage disappears at the level of the asymptotic exponent. The rate concerns approximation by sums of biseparable vectors. A preparation by local operations and classical communication must respect every cut. For example, two Bell pairs $AB$ and $BC$ have minimum cut one, yet forming them requires two three-party GHZ states per copy by the $B|AC$ cut. Measuring one party of each GHZ state attains this cost.
+
+\begin{thebibliography}{99}
+\bibitem{ey} C. Eckart and G. Young, \href{https://doi.org/10.1007/BF02288367}{Psychometrika \textbf{1}, 211 (1936)}.
+\bibitem{schmidt} B. M. Terhal and P. Horodecki, \href{https://doi.org/10.1103/PhysRevA.61.040301}{Phys. Rev. A \textbf{61}, 040301(R) (2000)}.
+\bibitem{ct} G. Cobucci and A. Tavakoli, \href{https://doi.org/10.1126/sciadv.adq4467}{Sci. Adv. \textbf{10}, eadq4467 (2024)}.
+\bibitem{den} S. Denker, I. Septembre, R. Krebs, and O. G\"uhne, \href{https://arxiv.org/pdf/2608.23399}{arXiv:2608.23399 (2026)}, Eq.~(5), Observation 2 and Appendix A.
+\bibitem{nas} E. Naslund, \href{https://doi.org/10.1016/j.jcta.2019.105190}{J. Combin. Theory Ser. A \textbf{174}, 105190 (2020)}, Lemma 11 of \href{https://arxiv.org/abs/1701.04475}{arXiv:1701.04475}.
+\bibitem{vc} P. Vrana and M. Christandl, \href{https://doi.org/10.1007/s00220-017-2861-6}{Commun. Math. Phys. \textbf{352}, 621 (2017)}.
+\bibitem{noisy} P. Contreras-Tejada, C. Palazuelos, and J. I. de Vicente, \href{https://doi.org/10.1103/PhysRevLett.128.220501}{Phys. Rev. Lett. \textbf{128}, 220501 (2022)}.
+\bibitem{activation} C. Palazuelos and J. I. de Vicente, \href{https://doi.org/10.22331/q-2022-06-13-735}{Quantum \textbf{6}, 735 (2022)}.
+\bibitem{split} K. B\'erczi, K. Chandrasekaran, T. Kir\'aly, and S. Kulkarni, \href{https://doi.org/10.1016/j.jctb.2025.09.004}{J. Combin. Theory Ser. B \textbf{176}, 319 (2026)}, Definitions 1.1 and 1.2 and Theorem 1.1 of \href{https://arxiv.org/pdf/2307.08555}{arXiv:2307.08555}.
+\bibitem{hein} M. Hein, J. Eisert, and H. J. Briegel, \href{https://doi.org/10.1103/PhysRevA.69.062311}{Phys. Rev. A \textbf{69}, 062311 (2004)}.
+\bibitem{qudit} F. E. S. Steinhoff, C. Ritz, N. Miklin, and O. G\"uhne, \href{https://doi.org/10.1103/PhysRevA.95.052340}{Phys. Rev. A \textbf{95}, 052340 (2017)}.
+\bibitem{toth} G. T\'oth and O. G\"uhne, \href{https://doi.org/10.1103/PhysRevLett.94.060501}{Phys. Rev. Lett. \textbf{94}, 060501 (2005)}.
+\bibitem{rob} D. Cavalcanti, \href{https://doi.org/10.1103/PhysRevA.73.044302}{Phys. Rev. A \textbf{73}, 044302 (2006)}.
+\bibitem{robk} N. Johnston, C.-K. Li, S. Plosker, Y.-T. Poon, and B. Regula, \href{https://doi.org/10.1103/PhysRevA.98.022328}{Phys. Rev. A \textbf{98}, 022328 (2018)}.
+\bibitem{wy} A. Winter and D. Yang, \href{https://doi.org/10.1103/PhysRevLett.116.120404}{Phys. Rev. Lett. \textbf{116}, 120404 (2016)}.
+\bibitem{roof} A. Streltsov, H. Kampermann, and D. Bru{\ss}, \href{https://doi.org/10.1088/1367-2630/12/12/123004}{New J. Phys. \textbf{12}, 123004 (2010)}.
+\bibitem{hjw} L. P. Hughston, R. Jozsa, and W. K. Wootters, \href{https://doi.org/10.1016/0375-9601(93)90880-9}{Phys. Lett. A \textbf{183}, 14 (1993)}.
+\bibitem{guess} E. P. Hanson, V. Katariya, N. Datta, and M. M. Wilde, \href{https://doi.org/10.1109/TIT.2021.3118878}{IEEE Trans. Inf. Theory \textbf{68}, 322 (2022)}.
+\bibitem{geom} C. Xiong and J. Wu, \href{https://doi.org/10.1088/1751-8121/aac979}{J. Phys. A \textbf{51}, 414005 (2018)}.
+\bibitem{wootters} W. K. Wootters, \href{https://doi.org/10.1103/PhysRevLett.80.2245}{Phys. Rev. Lett. \textbf{80}, 2245 (1998)}.
+\bibitem{yue} Q. Yue and E. Chitambar, \href{https://doi.org/10.1063/1.5087815}{J. Math. Phys. \textbf{60}, 112204 (2019)}.
+\bibitem{pbr} M. F. Pusey, J. Barrett, and T. Rudolph, \href{https://doi.org/10.1038/nphys2309}{Nat. Phys. \textbf{8}, 475 (2012)}.
+\bibitem{exclude} S. Bandyopadhyay, R. Jain, J. Oppenheim, and C. Perry, \href{https://doi.org/10.1103/PhysRevA.89.022336}{Phys. Rev. A \textbf{89}, 022336 (2014)}.
+\bibitem{anti} N. Johnston, V. Russo, and J. Sikora, \href{https://doi.org/10.22331/q-2025-02-04-1622}{Quantum \textbf{9}, 1622 (2025)}.
+\bibitem{bd} F. Buscemi and N. Datta, \href{https://doi.org/10.1103/PhysRevLett.106.130503}{Phys. Rev. Lett. \textbf{106}, 130503 (2011)}.
+\bibitem{sion} M. Sion, \href{https://doi.org/10.2140/pjm.1958.8.171}{Pacific J. Math. \textbf{8}, 171 (1958)}.
+\end{thebibliography}
+
+\onecolumngrid
+\clearpage
+\setcounter{equation}{0}
+\renewcommand{\theHequation}{SM.\arabic{equation}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\begin{center}
+{\large\bfseries Supplemental Material}\\[4pt]
+{\large\bfseries A Minimum-Cut Law for the Partition Rank of Quantum Networks}\\[4pt]
+Ao-Xiang Liu
+\end{center}
+\setlength{\parskip}{2pt}
+\section*{S1. Projection at a site and applications to pure states}
+
+For a normalized $\psi$ and any cone of vectors invariant under complex rescaling, minimization of the squared distance reduces to optimization of the squared overlap with its normalized elements. This observation applies also to the norm closure. In finite dimensions the set $\Free_r$ is the convex hull of the closure of the corresponding normalized pure-state projectors. Its pure states are precisely those with border partition rank at most $r$. Every product of local maps takes $\prk\le r$ vectors to $\prk\le r$ vectors, including the zero vector. Consequently separable channels preserve the mixed-state constraint by refining their product Kraus operators. In particular $\F_r$ cannot decrease under a deterministic channel of this kind, by monotonicity of fidelity.
+
+\paragraph{The removal inequality.}
+For clarity, a complete rank-one measurement on a site $v$ means a family of linear forms $\bra{b_j}$ with $\sum_j\proj{b_j}=\id_v$. They need neither have unit norm nor be mutually orthogonal. For any vector $Y$ one has $\sum_j\norm{\langle b_j|Y\rangle}^2=\norm Y^2$. In the proof of Eq.~\eqref{eq:peel}, the dimension lost to the projection $P$ is at most $s$, irrespective of cancellations between terms of $X$. The variational principle for sums of eigenvalues gives $\norm{(\id-P)\psi}^2\le\sum_{i=1}^s\nu_i$. Every surviving block of a cut containing $v$ has at least one other site, since $N\ge3$ and the terms isolating $v$ have been removed. Thus
+\begin{align}
+ \norm{\psi-PX}^2
+ =\sum_j \norm{\sqrt{q_j}\psi_j-\langle b_j|PX\rangle}^2
+ \ \ge\ \sum_j q_j[1-\F_{r-s}(\psi_j)]\ .
+\end{align}
+Zero-probability terms in the left sum contribute a nonnegative error. Conditional local unitaries on the surviving parties leave each $\F_{r-s}$ unchanged. This argument needs only the inequality for ordinary finite decompositions. Taking limits in the norm estimate avoids any requirement that the decomposition itself converge.
+
+\paragraph{Physical realization of a complete splitting.}
+A source of integer multiplicity $m$ is represented by $m$ distinct copies. Singletons carry a local pure register and can be suppressed. The two $h$ operations of Ref.~\cite{split} act on unit copies. A merge of $e,f$ with $e\cap f=\{v\}$ retains the register at $v$ in the new edge $e\cup f$. A trim of $v$ replaces $e$ by $e\setminus\{v\}$. In a merge, with the retained and measured registers ordered as in the main text, the unnormalized state after outcome $t$ is
+\begin{align}
+ \frac1d\sum_{i=0}^{d-1}\ket i_v\ket i^{\otimes(|e|-1)}\ket{i+t}^{\otimes(|f|-1)}\ .
+\end{align}
+The shifts are modulo $d$ and the remote groups are disjoint. The outcome occurs with probability $1/d$. For a trim, the resulting amplitude of label $i$ on the remote endpoints is $d^{-1}\exp(-2\pi\mathrm i ti/d)$, with the same probability for $t$. One site can remove the phase. All moves in the splitting sequence can be fixed before measurement. Other parties' corrections commute with later operations at $v$, even if some of their registers take part in more than one correction. The sequence at $v$ consists of local unitaries followed by the measurement of one register at a time. It is an orthonormal basis measurement on the initial occupied support when all its nonlocal registers have been consumed. Its outcome is uniform because the initial marginal is maximally mixed on that support.
+
+The minimum cut over proper nonempty subsets equals the minimum, over pairs of distinct sites, of their pairwise minimum cuts. The local-connectivity guarantee in Theorem 1.1 of Ref.~\cite{split} holds for every surviving pair. Removing $v$ may discard the pair realizing the old minimum, which explains why the reduced minimum can increase. The reduction is used as an inequality on approximants. It need not extract a common label among the original parties.
+
+\paragraph{Connected graph states.}
+For a connected simple graph $G$, the ordinary unweighted $d$-level graph state~\cite{hein,qudit} has one register per vertex and amplitudes
+\begin{align}
+ \langle x|G_d\rangle=d^{-N/2}
+ \exp\left[\frac{2\pi\mathrm i}{d}\sum_{\{u,v\}\in E(G)}x_u x_v\right],
+ \qquad x\in\mathbb Z_d^N .
+\end{align}
+Every one-site marginal is $\id/d$, since summing over any neighbor cancels each off-diagonal element. Measuring a leaf of a spanning tree in the computational basis removes it while retaining connectivity. The phase from the measured value is a product of one-site phases. The two-site case is a maximally entangled pair up to a Fourier transform. Induction in Eq.~\eqref{eq:peel} and truncation across one site prove $\F_r(G_d)=\min(1,r/d)$, also for composite $d$.
+
+More generally, suppose $T$ has $\F_r(T)\le r/D$ for every $r$ and a one-site reduction $\id/D$ on its support. A linear map $A$ on this site is extended by zero off the support and scaled to give $\norm{AT}=1$. The decreasing squared singular values of $A$ divided by $D$ are denoted by $\nu_i$. Then
+\begin{align}
+ \F_r(AT)=\sum_{i\le r}\nu_i\ .
+ \label{eq:filter}
+\end{align}
+Truncation across the selected site attains this value. If $c=\nu_{r+1}>0$, a contraction $B$ in the left singular basis of $A$ caps each singular value at $\sqrt{Dc}$. For every unit $U$ with $\prk U\le r$, one has $|\langle BAT,U\rangle|^2\le (r/D)\norm{A^\dagger B^\dagger U}^2\le rc$. Thus $\norm{AT-X}^2\ge\norm{BAT-BX}^2\ge\sum_i\min(\nu_i,c)-rc=\sum_{i>r}\nu_i$. For $c=0$ the Schmidt truncation is already exact.
+
+\section*{S2. Exact inference from the two joint pass probabilities}
+
+The set of compatible pairs in Theorem 2 concerns the two real numbers $z,x$ alone. The following argument uses one nontrivial edge $e_0$ that omits at least one laboratory. With $r=R$ the entire unit square is feasible. For $1\le r<R$ put $t=r/R$ and $\Pi=\proj{T_H}$. The commuting pass projectors $P_Z,P_X$ satisfy $P_ZP_X=\Pi$. Hence $f=\Tr(\Pi\rho)\ge z+x-1$. For every $\sigma\in\Free_r$, $\Tr(\Pi\sigma)\le t$ by Theorem 1.
+
+\paragraph{Attainment of the five vertices.}
+A minimum-cut expansion has $R$ orthogonal product terms across the cut. Its labels are tuples of the shared indices of the crossing edges. Internal edges are left intact. For a uniform superposition of any $r$ terms the computational check always passes. On its support the Fourier check therefore has probability $t$. In the conjugate construction one Fourier transforms the $d$-dimensional span of equal strings on the first side of each crossing edge and uses the complex-conjugate transformation on the other side. The paired basis vectors have opposite eigenphases under the simultaneous shift on the two sides. Each resulting product term lies in the Fourier pass subspace. Equal truncation now gives $(t,1)$.
+
+For the remaining three vertices, use the cut consisting of the endpoints of $e_0$ against the other sites. On $e_0$, the normalized shared label, a label with a nonzero phase character, and a label shifted on one endpoint are simultaneous eigenvectors of the two pass projectors. The character makes the Fourier check fail and the shift makes the computational check fail. Both operations can be combined. For $(1,0)$ take the phase character and use fixed consistent computational labels on all other edges. For $(0,1)$ take the shift and put all other registers in their zero-frequency local states. For $(0,0)$ use the combined operation and product states on the other registers. Each construction is biseparable across the chosen cut. These preparations give the full polygon by mixing. The proper-edge assumption is used here. A sole all-party GHZ source still obeys the upper bound. For example, for one Bell pair a separable state with $z=1$ must be diagonal in the equal-label basis, forcing $x=1/d$.
+
+\paragraph{Robustness and fidelity of compatible states.}
+Uniform mixing over $r$-subsets in either truncated Schmidt basis gives a state $\sigma_t$ in $\Free_r$ with $T_H$ as an eigenvector of eigenvalue $t$. This follows from the constant row sum of the matrix on the $R$ matched Schmidt labels. Mixing the two choices produces every point on the line $z+x=1+t$ inside the square. In each case $\sigma_t=t\Pi+(1-t)\xi$ for a density operator $\xi$ orthogonal to $\Pi$. Since $\sigma_t\ge t\Pi$, the robustness of $\Pi$ equals $1/t-1$. At arbitrary data, the test $\Pi$ implies $1+\RR_r(\rho)\ge f/t$. Outside the polygon define $b=z+x-1>t$ and $\theta=(b-t)/(1-t)$. The data are a mixture with weights $\theta,1-\theta$ of $(1,1)$ and some point on the upper line. Indeed $\theta\le b\le\min(z,x)$. The state
+\begin{align}
+ \rho_b=\theta\Pi+(1-\theta)\sigma_t=b\Pi+(1-b)\xi
+\end{align}
+has these data and obeys $\rho_b\le (b/t)\sigma_t$. This saturates Eq.~\eqref{eq:rob}. The least compatible integer layer is $\max\{1,\lceil R(z+x-1)\rceil\}$, with explicit finite mixtures realizing it.
+
+The same family determines the largest compatible fidelity to the lower layer,
+\begin{align}
+ \max_{\rho\mapsto(z,x)} \F_r(\rho)=
+ \begin{cases}
+ 1,&b\le t,\\
+ \left(\sqrt{b t}+\sqrt{(1-b)(1-t)}\right)^2,&b>t .
+ \end{cases}
+ \label{eq:metric}
+\end{align}
+Measuring $\{\Pi,\id-\Pi\}$ cannot decrease fidelity. For $b>t$ the classical squared fidelity of the two binary distributions is maximal at the closest allowed probabilities $b,t$. The states $\rho_b,\sigma_t$ share the same orthogonal remainder $\xi$ and attain the bound. For $t=1$ only the first case applies.
+
+\paragraph{Finite statistics.}
+With independent trials on identically prepared copies, let $\widehat z,\widehat x$ be the observed pass frequencies in $n_Z,n_X$ runs. Hoeffding's inequality with a union bound yields, at confidence at least $1-\delta$,
+\begin{align}
+ b\ \ge\ \widehat z+\widehat x-1-
+ \sqrt{\frac{\ln(2/\delta)}{2n_Z}}-\sqrt{\frac{\ln(2/\delta)}{2n_X}}\ .
+\end{align}
+The natural logarithm is used here. With $R=4$, $10^4$ runs per basis and illustrative counts $9600,8900$, this gives $b\ge 0.8174$ at $99\%$ confidence, excluding $\Free_3$. These counts illustrate the inference and are not experimental data.
+
+\section*{S3. Networks in coherent superposition}
+
+For the orthogonal registers in Eq.~\eqref{eq:flags}, consider a normalized vector
+$\psi=\sum_a u_a\ket{v_a}$ and put $p_a=|u_a|^2$. Each $H_a$ has its own integer base $d_a$ with possible parallel edges. We allow empty configurations, disconnected networks and local pure padding. An empty configuration has $R_a=1$. The nonzero entries in the list $\mu$ of Eq.~\eqref{eq:profile} are arranged in decreasing order. We prove
+\begin{align}
+ \F_r(\psi)=\sum_{i\le r}\mu_i,\qquad
+ \prk\psi=\brk\psi=\sum_{a:p_a>0}R_a\ .
+ \label{eq:weighted}
+\end{align}
+Schmidt decomposition of each branch at its own minimum cut gives orthogonal biseparable terms with squared coefficients exactly $\mu$. Keeping the largest $r$ terms attains the lower bound.
+
+\paragraph{Uniform upper estimate.}
+First we prove $\F_r(\psi)\le r\beta$ with $\beta=\max_a p_a/R_a$. The two-party case follows from the Schmidt probabilities. For $N\ge3$, the reduced state at a selected site $v$ is block diagonal in $a$ because all other sites also hold the label. Its largest eigenvalue is at most $\beta$. In each branch the splitting measurement of Sec.~S1 gives an orthonormal basis of bras $\langle b_{a,j}|$ on the occupied space of dimension $D_a$ at $v$, with $D_a$ equiprobable outcomes. For an isolated vertex $D_a=1$.
+
+To retain the superposition without disclosing $a$, number the $K$ branches by $0,\ldots,K-1$ and choose a common multiple $M$ of the $D_a$. On the occupied subspace the following bras constitute a complete rank-one measurement for $0\le h<M$, $0\le t<K$,
+\begin{align}
+ \langle B_{h,t}|=\sum_{a=0}^{K-1} \exp(2\pi\mathrm i ta/K)
+ \sqrt{\frac{D_a}{KM}}\ \bra a\otimes\langle b_{a,h\bmod D_a}|\ .
+ \label{eq:povm}
+\end{align}
+The Fourier sum removes cross terms, and each native outcome occurs $M/D_a$ times as $h$ varies. The measurement can be completed on the orthogonal complement. After conditioning on $h,t$, every branch retains its amplitude $u_a/\sqrt{KM}$ up to phases and local corrections. The other parties still hold their flags and can undo the corrections under local control. Each reduced network has $R'_a\ge R_a$. Equation~\eqref{eq:peel} and induction bound the total by $\max_s[s\beta+(r-s)\beta]=r\beta$.
+
+\paragraph{Capping the weights.}
+If $c=\mu_{r+1}>0$, a contraction $A$ on one flag multiplies each occupied branch by $\min(1,\sqrt{cR_a/p_a})$. By homogeneity, the linear estimate for this filtered vector gives $|\langle A\psi,U\rangle|^2\le rc$ for any unit vector of partition rank at most $r$. Thus
+\begin{align}
+ \norm{\psi-X}^2\ge\norm{A\psi-AX}^2
+ \ge\norm{A\psi}^2-rc
+ =\sum_i\min(\mu_i,c)-rc=\sum_{i>r}\mu_i .
+\end{align}
+If $c=0$, the initial expansion already has at most $r$ terms. This proves Eq.~\eqref{eq:weighted}, including the closure assertion. When all payloads are trivial we recover the weighted GHZ formula. In this case the entire proof needs only Fourier measurements of the flags.
+
+\paragraph{Why allowing different cuts matters.}
+For the coherent square of the main text with $\eta=1$ and $d=2^L$, the two branches have $R_a=1$ across different cuts, hence $\F_2=1$. Across each one-site cut the spectrum is uniform on $2d$ entries. Across each adjacent-pair cut it has one entry $1/2$ and $d^2$ entries $1/(2d^2)$. Across the remaining cut it is uniform on $2d^2$ entries. The best fidelity with a mixture whose pure components each have Schmidt rank at most two on a single cut of their choice is therefore $1/2+1/(2d^2)$. This separates the two approximation tasks even though they give the same answer in Theorem 1.
+
+\section*{S4. Mixed-state reduction and unequal dimensions}
+
+\paragraph{Ensemble identity.}
+For the closed convex hull of a pure-state family the following fidelity identity~\cite{roof} applies. A decomposition may be taken finite,
+\begin{align}
+ \F_r(\rho)=
+ \max_{\rho=\sum_y q_y\proj{\psi_y}}\sum_y q_y\F_r(\psi_y)\ .
+ \label{eq:roof}
+\end{align}
+Indeed, purify an admissible state as a superposition of its pure components with orthogonal labels. In a common enlarged purification space an optimizing purification of $\rho$ gives a decomposition of $\rho$ indexed by those labels. Cauchy--Schwarz bounds the squared overlap by the right side. Conversely, choose optimal pure approximants for the ensemble, align their phases, and assign probabilities proportional to $q_y\F_r(\psi_y)$. Their purification realizes the claimed overlap. Zero-padding and the compact closure handle limits. The same proof works for a fixed cut and Schmidt number at most $r$.
+
+For a positive semidefinite $C$ with unit trace, every ensemble of $\rho_C$ is the image of an ensemble of $C$ under $\ket a\mapsto\ket{v_a}$. For fixed $S$ the squared Schmidt coefficients of the image of $\sum_a u_a\ket a$ consist of $D_{S,a}=2^{c_S(a)}$ entries $|u_a|^2/D_{S,a}$ for each $a$. Local padding and edges internal to a group do not alter this list.
+
+\paragraph{Exact comparison for a common base.}
+For each branch choose one cut $S(a)$ attaining $R_a=\min_S D_{S,a}$. The largest $r$ entries of Eq.~\eqref{eq:profile} can be grouped according to $S(a)$. The contribution assigned to one cut is at most the sum of the largest $r$ entries of its fixed-cut Schmidt list. Hence, for pure states, $\F_r\le\sum_S\F_{r,S}$. Equation~\eqref{eq:roof} transfers the inequality to $C$ because the maximum of a sum cannot exceed the sum of individual maxima. For $n$ copies, use the word of $n$ labels as the new label and group all registers at each site. The same comparison applies whenever dimensions across the entire block are powers of one integer. The lower bound $\max_S\F_{r,S}\le\F_r$ holds for arbitrary states by inclusion.
+
+\paragraph{Rounding once per edge.}
+For arbitrary integer dimensions, the combined register on endpoint set $e$ in word $\boldsymbol a$ has dimension $D_e=\prod_{j=1}^n d_e(a_j)$. The product of uniform labels is locally a single uniform label. We map it deterministically to a shared label of dimension $K_e=2^{\lfloor\log D_e\rfloor}$. This conversion must preserve coherence between words. In a branch with dimensions $D,K$, one endpoint uses the diagonal measurement whose $D$ effects are $1/K$ times the projections onto cyclic intervals of length $K$. Each index belongs to $K$ intervals. Every outcome has probability $1/D$ on the shared label. All endpoints permute that interval to the same $K$ standard indices. This leaves a normalized shared label and a common positive amplitude.
+
+For a fixed edge choose a common multiple $M$ of the possible $D$. Split each native outcome into $M/D$ equal suboutcomes. Index the resulting $M$ records so that the native outcome is the record modulo $D$. The measurement and permutations are controlled by the retained local word. On each word, every record has corrected amplitude $1/\sqrt M$. Work registers are reset within their branch and complementary supports can be completed arbitrarily as a channel. Repetition on all endpoint sets gives a deterministic local protocol with classical communication. Its output $\widetilde\rho$ has the original word matrix $C^{\otimes n}$.
+
+For a fixed cut and word, the new multiplicity $D'$ obeys $D/2^m\le D'\le D$. In a pure ensemble member a selection of $k_a\le D'_a$ entries from a rounded word block with total mass $p_a$ contributes at most $2^m k_a p_a/D_a$. The same number of entries can be selected from the original block. The common ensemble parameterization in Eq.~\eqref{eq:roof} gives $\F_{r,S}(\widetilde\rho)\le 2^m\F_{r,S}(\rho_C^{\otimes n})$. Monotonicity under the conversion and the comparison already proved for the rounded network give Eq.~\eqref{eq:squeeze}. Crucially, $m$ counts endpoint sets in a fixed network, independent of $n$.
+
+\paragraph{Interpretation across one cut.}
+The best fidelity across $S$ with Schmidt number at most $r$ is the best fidelity obtainable by two cooperating groups from a maximally entangled state of rank $r$ by local operations and classical communication~\cite{bd}. Each pure component of such a mixture can be prepared by teleporting one Schmidt support, and the converse follows from monotonicity of Schmidt number. Hence a threshold for this fidelity is the bipartite entanglement cost in bits per copy. Equivalently, Eq.~\eqref{eq:roof} with the entropy of the Schmidt list in place of the top mass gives the entanglement of formation by taking a \emph{minimum}. This entropy is $H(|u|^2)+\sum_a |u_a|^2 c_S(a)$. Its convex roof is $\CF(C)+\sum_a p_a c_S(a)$, additive by the coherence theorem of Winter and Yang~\cite{wy}. We prove exponential decay below this value next.
+
+\section*{S5. Quantum lists and the exact strong converse exponent}
+
+\paragraph{Lists in a purifying system.}
+We can omit labels of probability zero. Choose unit vectors $e_a$ so that $C_{ab}=\sqrt{p_a p_b}\langle e_b|e_a\rangle$. Then $\sum_a\sqrt{p_a}\ket{v_a}\ket{e_a}$ purifies $\rho_C$. Consider a finite ensemble of positive operators $A_i$ with total trace one. Its optimal list success probability is
+\begin{align}
+ P_r(A)=\sup_{\{M_y\}}\ \sum_y
+       \max_{L_y:\,|L_y|\le r}\sum_{i\in L_y}\Tr M_y A_i\ .
+ \label{eq:guess}
+\end{align}
+The optimization is over finite positive operator valued measurements on the ensemble system. For a fixed cut $S$, the alphabet is $i=(a,j)$ where $1\le j\le D_{S,a}$. The subnormalized states are
+\begin{align}
+ A^S_{a,j}=\frac{p_a}{D_{S,a}}\proj{e_a}\ .
+ \label{eq:ensemble}
+\end{align}
+For a rank-one outcome, the conditional word probabilities in the system being purified are proportional to $p_a\langle e_a|M_y|e_a\rangle$. The largest $r$ joint entries for this outcome are exactly its probability times the largest $r$ conditional Schmidt probabilities. By the ensemble theorem~\cite{hjw}, every pure decomposition is attainable in this way. Refining a measurement only increases the achievable list success. Thus Eq.~\eqref{eq:roof} gives
+\begin{align}
+ \F_{r,S}(\rho_C^{\otimes n})=P_r\big((A^S)^{\otimes n}\big)\ .
+ \label{eq:op}
+\end{align}
+The word multiplicities at a fixed cut multiply, giving the product ensemble on the right. At one copy with a common base in each configuration, $\F_r$ itself equals $P_r$ with $R_a$ replacing $D_{S,a}$. The same holds with the actual word minimum for multiple copies of a common-base network. This latter ensemble generally does not factor, since the minimizing cut can change with the word.
+
+Grouping identical lists gives a finite semidefinite program. Its dual minimizes $\Tr Y$ over Hermitian $Y$ obeying $Y\ge\sum_{i\in L} A_i$ for every allowed list $L$. When indices are repeated as in Eq.~\eqref{eq:ensemble}, a list can equivalently be specified by an integer count per branch. The representation generalizes the single-guess relation between geometric coherence and discrimination~\cite{geom}.
+
+\paragraph{A multiplicative measurement functional.}
+For $0\le s\le1$, put $\alpha=1/(1-s)$, with the limiting convention $\alpha=\infty$ at $s=1$. For a finite ensemble define
+\begin{align}
+ K_s(A)=\sup_{\{M_y\}}\sum_y
+  \left\|\left(\Tr M_y A_i\right)_i\right\|_\alpha .
+ \label{eq:ks}
+\end{align}
+Here and below the vector norm is the usual $\ell_\alpha$ norm. In particular $K_0=1$ and $K_1=P_1$. We first establish
+\begin{align}
+ K_s(A\otimes B)=K_s(A)K_s(B) .
+ \label{eq:mult}
+\end{align}
+The product measurement gives the lower bound. For the upper bound the dual representation, with $\alpha'=1/s$ and $1/0=\infty$, is
+\begin{align}
+ K_s(A)=\min\big\{\Tr Y:\ Y\ge\textstyle\sum_i t_i A_i
+       \text{ for all } t_i\ge0,\ \norm{t}_{\alpha'}\le1\big\}.
+ \label{eq:dual}
+\end{align}
+To justify it, first allow only a finite set of nonnegative dual vectors including zero. The measurement is a collection of effects indexed by the chosen vectors. Ordinary finite semidefinite duality gives the corresponding minimum, since a sufficiently large scalar identity is strictly feasible. On taking increasingly fine finite nets, norm duality gives the left side. More explicitly, replacing a vector by an $\epsilon$-net representative in maximum norm loses at most $\epsilon$ after summing the outcome probabilities. A dual solution for the net becomes feasible for the full set upon adding $\epsilon\sum_i A_i$. This also proves convergence of the minima. Positive operators of bounded trace are compact in finite dimension.
+
+For nonnegative $t_{ij}$ of $\ell_{\alpha'}$ norm at most one, the row norms $b_i=\norm{(t_{ij})_j}_{\alpha'}$ obey $\norm b_{\alpha'}\le1$. If $Y_A,Y_B$ are dual feasible then
+\begin{align}
+ \sum_{ij}t_{ij} A_i\otimes B_j
+ &\le\sum_i b_i A_i\otimes Y_B
+ \le Y_A\otimes Y_B\ .
+\end{align}
+Both inequalities use positivity. This proves Eq.~\eqref{eq:mult}, including the two endpoints.
+
+\paragraph{Exponent.}
+For a fixed alphabet and $r_n=\lfloor 2^{nu}\rfloor$, the exact exponent is
+\begin{align}
+ E_A(u)=\lim_{n\to\infty}-\frac1n\log P_{r_n}(A^{\otimes n})
+       =\max_{0\le s\le1}\{-su-\log K_s(A)\}\ .
+ \label{eq:exponent}
+\end{align}
+H\"older's inequality on each list and Eq.~\eqref{eq:mult} give $P_{r_n}(A^{\otimes n})\le 2^{nsu}K_s(A)^n$. This includes arbitrary collective measurements.
+
+For the other direction fix a finite measurement $M$ and repeat it independently. It gives a joint distribution $P(i,y)=\Tr M_y A_i$. For observed $y^n$, all words in the same conditional type have equal conditional probability. For a joint type $Q$ supported on $P$, there are $2^{nH_Q(I|Y)+O(\log n)}$ such words, while the total mass of the joint type is $2^{-nD(Q\Vert P)+O(\log n)}$. A list can capture the fraction $\min(1,r_n/\text{class size})$ from any one chosen conditional type. Conversely it captures no more than this fraction from each class. There are polynomially many types. Approximation by types on the fixed support therefore gives the best classical exponent
+\begin{align}
+ E_M(u)
+ &=\min_{Q\ll P}\left[D(Q\Vert P)+\clip{H_Q(I|Y)-u}\right]\notag\\
+ &=\max_{0\le s\le1}\left[-su-\log K_s(A;M)\right],
+ \label{eq:class}
+\end{align}
+where $K_s(A;M)$ denotes the objective before maximizing in Eq.~\eqref{eq:ks}. To obtain the second line, express the positive part as a maximum over $s\in[0,1]$. At fixed $s$ the function $D(Q\Vert P)+s H_Q(I|Y)$ is convex, since its nonlinear terms are $-(1-s)H_Q(I,Y)-sH_Q(Y)$. The minimax theorem~\cite{sion} allows exchange. Minimizing first over each conditional distribution gives weights proportional to $P(i,y)^{1/(1-s)}$. Minimizing over the marginal of $Y$ gives the logarithm displayed above. At $s=1$ the maximum within each outcome replaces the power norm.
+
+Finally, $s\mapsto-\log K_s(A;M)$ is continuous and concave by log convexity of the norm in its reciprocal index, followed by H\"older's inequality for the sum. Mixing finitely many measurements and retaining the choice as part of the outcome makes $K_s(A;M)$ affine in the mixing probabilities. The negative logarithm is convex in these probabilities. The minimax theorem applied to finite mixtures gives
+\begin{align}
+ \inf_M\max_s[-su-\log K_s(A;M)]
+   =\max_s[-su-\log K_s(A)]\ .
+\end{align}
+For detail, given $\epsilon>0$, at each $s$ choose a finite measurement whose objective $-su-\log K_s(A;M)$ lies within $\epsilon$ of the infimum there. It stays below the global right side plus $2\epsilon$ on a neighborhood of that point. A finite subcover of $[0,1]$ reduces the exchange to a compact simplex of measurements. Then send $\epsilon$ to zero. This proves achievability in Eq.~\eqref{eq:exponent} without exchanging a block limit with measurement optimization.
+
+\paragraph{Threshold and the optimal cut.}
+Uniformly in the measurement,
+\begin{align}
+ -\log K_s(A;M)=sH_P(I|Y)+O(s^2)\qquad(s\downarrow0).
+\end{align}
+Indeed $K_s(A;M)=\sum_y P(y)\norm{P(\cdot|y)}_{1/(1-s)}$. The second derivative of each norm is uniformly bounded near $s=0$ on the finite probability simplex. In differentiating the power sum the quantities $x^\alpha|\ln x|^j$ for $j\le2$ stay bounded for $\alpha\ge1$, and the power sum is bounded away from zero on a fixed compact neighborhood of $\alpha=1$. The constants are independent of the number of outcomes. It follows that $E_A(u)>0$ below $h_A=\inf_M H_P(I|Y)$. Above $h_A$, choose one measurement with conditional entropy strictly below $u$. Conditional typical lists then succeed with probability tending to one. This use of a measurement before making the list is essential. In general one may not replace $h_A$ by the conditional von Neumann entropy given the quantum register.
+
+For Eq.~\eqref{eq:ensemble}, the internal index remains conditionally uniform for each $a$. The entropy chain rule, refinement to rank-one measurements and the ensemble theorem yield $h_{A^S}=\CF(C)+\sum_a p_a c_S(a)$. The two inequalities in Eq.~\eqref{eq:squeeze} compare a finite number of terms up to constants independent of $n$. Hence
+\begin{align}
+ \lim_{n\to\infty}-\frac{1}{n}\log \F_{\lfloor2^{nu}\rfloor}(\rho_C^{\otimes n})
+  =\min_S \max_{0\le s\le1}
+     \left\{-su-\log K_s(A^S)\right\}.
+ \label{eq:finalexp}
+\end{align}
+This proves Theorem 3 and gives the exact exponent in terms of measurements on one purifying system. The cut is minimized \emph{after} maximizing over $s$. At $u=u_*$ the exponent is zero, without a general assertion of convergence to fidelity one. For any fixed $0<f<1$, the least rank giving fidelity at least $f$ has logarithm $n u_*+o(n)$ by the two strict inequalities around the threshold.
+
+\paragraph{Special cases.}
+With trivial payloads and two sites this is the strong converse exponent for dilution of the maximally correlated state $\sum_{a,b}C_{ab}\ket{aa}\bra{bb}$ from maximally entangled pairs. A pure $C$ leaves the observer a constant state, recovering ordinary source coding of the labels with their repeated uniform indices. For diagonal $C$, the purifying states of distinct occupied labels are orthogonal. For any cut this gives $K_s(A^S)=\sum_a p_a2^{-s c_S(a)}$. Thus the calculation requires only a scalar optimization per cut in this case.
+
+\section*{S6. Exact activation curve of the classical square}
+
+For $n$ copies of the dephased square, the Schmidt multiplicity of a word with $j$ occurrences of the first matching is $D_j=2^{2L\min(j,n-j)}$ at its weakest cut. The orthogonality of the purifying labels makes measuring the word optimal in Eq.~\eqref{eq:guess}. This gives Eq.~\eqref{eq:squarefinite}. Equivalently, approximating each word by truncation attains the average, and the sum of the largest $r$ entries of the weighted profile is at most the sum of the separate top-$r$ masses. Fidelity one requires at least $\max_j D_j$ and this rank suffices by classical mixing.
+
+The two distinct adjacent-pair cuts give the same exponent and cannot do worse than single-site cuts, since $(1+2^{-2Ls})/2\ge2^{-Ls}$. The remaining cut has capacity $2L$. Thus the exponent at rate $u$ is
+\begin{align}
+ E_0(u)=\max_{0\le s\le1}\left[-su-\log\frac{1+2^{-2Ls}}2\right]
+       =\min_{0\le t\le 1/2}\{1-h_2(t)+\clip{2Lt-u}\}.
+ \label{eq:classsquare}
+\end{align}
+In particular $E_0(0)=1-\log(1+2^{-2L})$. For $L=1$ and strict biseparability, the first two nontrivial fidelities at $n=2,4$ are $5/8$ and $35/128$.
+
+For fixed $a\in\mathbb R$ and $L>0$, the transition on the scale $\sqrt n$ follows directly. With $\Phi$ the standard normal distribution function,
+\begin{align}
+ \lim_{n\to\infty}
+ \F_{\lfloor2^{nL-a\sqrt n}\rfloor}(\rho_0^{\otimes n})
+ =\begin{cases}
+ 1,&a\le0,\\
+ 2[1-\Phi(a/L)],&a>0 .
+ \end{cases}
+ \label{eq:gauss}
+\end{align}
+In fact $\log D_J=nL-L|2J-n|$. For positive $a$, outside any fixed neighborhood of $a/L$ the summand in Eq.~\eqref{eq:squarefinite} approaches the indicator of $|2J-n|/\sqrt n>a/L$ uniformly. The central limit theorem and then continuity of the Gaussian law give Eq.~\eqref{eq:gauss}. The absolute value reflects the choice of the less frequent matching.
+
+In the presence of phase coherence an exact finite-size representation is still given by Eq.~\eqref{eq:guess} with word labels, multiplicity $D_j$ and tensor-product purifying states. In that case the observer cannot in general read the word. The large-block answer uses the measured conditional entropy in Sec.~S5. For the binary flag the cost is $h_2((1+\sqrt{1-\eta^2})/2)$, whereas its relative entropy of coherence is $1-h_2((1-\eta)/2)$. These are different already at $\eta=1/2$.
+
+\section*{S7. Two copies at arbitrary visibility}
+
+\paragraph{Weighted support constraint.}
+For a fixed finite family of branches in Eq.~\eqref{eq:weighted}, the support of $\rho_C$ is contained in the span of the codewords. Every pure component in a convex decomposition lies in this span by positivity. This remains true when testing membership in $\Free_r$, since that set is the convex hull of a compact set of pure states. Within the span the ordinary and border ranks coincide by Eq.~\eqref{eq:weighted}. Hence membership is equivalent to a decomposition of $C$ into positive matrices, each supported on a set $U$ of indices satisfying $\sum_{a\in U}R_a\le r$. One direction follows by grouping ensemble vectors by support. Conversely every positive matrix so supported can be spectrally decomposed within that support. This is a weighted version of a coherence-number constraint~\cite{yue}.
+
+In the two-copy square order the words as $00,11,01,10$. The two pairs of indices will be denoted by $A,B$ and carry respective weights $1,1,D,D$. With $w=\eta^2$ the matrix to decompose is
+\begin{align}
+ 4C^{\otimes2}=
+ \begin{pmatrix} U & \eta J\\ \eta J& U\end{pmatrix},
+ \qquad U=\begin{pmatrix}1&w\\w&1\end{pmatrix},\qquad
+ J=\begin{pmatrix}1&1\\1&1\end{pmatrix}
+ \label{eq:blockmat}
+\end{align}
+in this ordering. For zero visibility it is diagonal, requiring just $D$. For every $\eta>0$ the off-diagonal entry within $B$ forces rank at least $2D$. No larger value than $2D+2$ is needed.
+
+\paragraph{Feasibility at rank $2D$.}
+Since $D\ge4$, every allowed support is contained in one of $A\cup\{B_1\}, A\cup\{B_2\}$ or $B$. Group the summands accordingly and average under the permutation interchanging $B_1,B_2$. Each of the first two blocks must then have $A$ submatrix $U/2$, cross column $\eta(1,1)^{\mathsf T}$ and remaining diagonal $b$. The residual on $B$ is $U-b I$. Positive semidefiniteness of all three is equivalent to
+\begin{align}
+ \frac{4w}{1+w}\le b\le1-w\ .
+\end{align}
+The lower bound follows by using the symmetric eigenvector of $U$ and the upper bound from its antisymmetric eigenvector. Thus $w^2+4w\le1$ is necessary and sufficient. This gives $\eta_a$.
+
+\paragraph{Feasibility at rank $2D+1$.}
+Every proper support is now allowed, including all four triples. We may average the four grouped summands under exchanges within either pair and exchange of the two pairs, since these operations permute the allowed triples. Taking real parts also preserves positivity. Each triple, ordered as a complete pair and then a singleton, has matrix
+\begin{align}
+ \begin{pmatrix}
+ a & w/2 & \eta/2\\
+ w/2 & a & \eta/2\\
+ \eta/2 & \eta/2 & 1-2a
+ \end{pmatrix}.
+\end{align}
+Each index appears twice as a member of a complete pair and once as a singleton. Each off-diagonal entry occurs twice. Positivity is equivalent to
+\begin{align}
+ w/2\le a\le1/2,\qquad
+ (a+w/2)(1-2a)\ge w/2\ .
+\end{align}
+For $w\le1/2$, taking $a=w/2$ works. For $w>1/2$, the left side of the second inequality is decreasing throughout the interval and already too small at its left endpoint. This yields $\eta_b$ and completes the proof of Eq.~\eqref{eq:steps}.
+
+\paragraph{Numerical fidelity calculation.}
+For Fig.~\ref{fig:square} the purifying vectors are $e_0=(\sqrt{(1+\eta)/2},\sqrt{(1-\eta)/2})$ and $e_1=(\sqrt{(1+\eta)/2},-\sqrt{(1-\eta)/2})$. In the order of Eq.~\eqref{eq:blockmat}, $E_a$ is their product for the word $a$, and $R_a$ is its support weight. A list is specified by counts $\ell_a\in\{0,\ldots,R_a\}$ totaling $r$ for $r\le\sum_a R_a$. The score operator is $B_\ell=\sum_a\ell_a\proj{E_a}/(4R_a)$. The primal and dual values are
+\begin{align}
+ \max_{M_\ell\ge0,\ \sum_\ell M_\ell=I}\sum_\ell\Tr(M_\ell B_\ell)
+   =\min_{Y\ge B_\ell\ \forall\ell}\Tr Y .
+\end{align}
+Real matrices suffice by complex conjugation symmetry. We evaluated $r=1,2,4,8$ for $L=1$ and $\eta=0,0.05,\ldots,1$. After the dual barrier iteration, the inverse slack matrices multiplied by the barrier parameter were normalized by congruence to sum to the identity. A scalar shift removed any negative minimum eigenvalue in the dual slacks. The largest numerical primal--dual difference was below $10^{-8}$. These floating-point checks illustrate the analytic results and do not establish the locations of the transitions.
+
+\clearpage
+\section*{S8. Exact representation and approximation at fixed fidelity}
+
+Consider the square with $L\ge1$ and visibility $\eta$. Let $k_n$ be the least $r$ such that $\rho_C^{\otimes n}\in\Free_r$, and let $r_n(f)$ be the least $r$ for which $\F_r(\rho_C^{\otimes n})\ge f$. We show that for every $0<\eta<1$ and every fixed $0<f<1$,
+\begin{align}
+ \liminf_{n\to\infty}\frac{\log k_n}{n}
+ \ \ge\ L+\log(1+\eta)
+ \ >\ L+h_2(q)
+ \ =\ \lim_{n\to\infty}\frac{\log r_n(f)}{n},
+ \qquad q=\frac{1+\sqrt{1-\eta^2}}2 .
+ \label{eq:gap}
+\end{align}
+The lower bound is attained as a limit for every $\eta=2^{1/b}-1$ with $b$ a positive integer. We use a liminf for general $\eta$ because the partition rank on grouped sites need not be submultiplicative. For instance, a product of the two distinct matchings already has greater partition rank than either matching.
+
+\paragraph{Lower bound.}
+The following weighted version of the entrywise coherence bound of Yue and Chitambar~\cite{yue} applies to any matrix $C$ in Sec.~S7. If the least layer containing $\rho_C$ is $k$, then
+\begin{align}
+ k\ \ge\ \sum_{a,b}\sqrt{R_aR_b}\,|C_{ab}|.
+ \label{eq:wcoh}
+\end{align}
+Indeed, for a normalized vector $v$ of support weight at most $k$ the right side on $vv^\dagger$ is $(\sum_a\sqrt{R_a}|v_a|)^2\le k$ by Cauchy--Schwarz. The triangle inequality and the support characterization extend the estimate to mixtures.
+
+For a word $x$ of length $n$ let $m_x$ be its number of zeros minus its number of ones. Then $R_x=2^{L(n-|m_x|)}$. In Eq.~\eqref{eq:wcoh} the entries of $C^{\otimes n}$ are $2^{-n}\eta^{d_{\rm H}(x,y)}$ with Hamming distance $d_{\rm H}$. Normalizing these entries by their sum gives a product law on pairs of words $(X,Y)$, with one-letter probabilities $\eta^{\mathbf 1\{i\ne j\}}/[2(1+\eta)]$. Each marginal is uniform, although the words are correlated. Consequently
+\begin{align}
+ k_n\ \ge\ 2^{nL}(1+\eta)^n\,\av\, 2^{-L(|m_X|+|m_Y|)/2}
+ \ \ge\ 2^{nL-L\sqrt n}(1+\eta)^n .
+ \label{eq:zerobound}
+\end{align}
+The second step is Jensen's inequality and $\av|m_X|\le\sqrt{\av m_X^2}=\sqrt n$, with the same estimate for $Y$. The strict inequality in Eq.~\eqref{eq:gap} follows because $\log(1+\eta)=2\log(\sqrt q+\sqrt{1-q})$ is the order-$1/2$ R\'enyi entropy of the binary distribution. It exceeds the Shannon entropy for a nonuniform distribution with two positive probabilities. The last equality is Theorem 3.
+
+\paragraph{Matching upper bound at discrete visibilities.}
+If $(1+\eta)^b\le2$, the matrix $C^{\otimes b}$ is diagonally dominant. The off-diagonal sum in each row is $2^{-b}[(1+\eta)^b-1]$. Every off-diagonal pair can be accounted for by a positive multiple of $(\ket i+\ket j)(\bra i+\bra j)$, leaving a nonnegative diagonal. This is the two-term construction of Ref.~\cite{yue}. Using $\lfloor n/b\rfloor$ blocks and $t=n\bmod b$ remaining copies gives a decomposition in which each vector has at most $2^{\lfloor n/b\rfloor+t}$ words. Each word has weight at most $2^{nL}$. Hence
+\begin{align}
+ k_n\le 2^{nL+\lfloor n/b\rfloor+t}.
+\end{align}
+Together with Eq.~\eqref{eq:zerobound}, equality of the exponential rates follows at $\eta=2^{1/b}-1$. For $L=1$ and $b=2$ the two rates are $1.5$ and approximately $1.26437$. Even arbitrarily high fixed fidelity thus permits an exponentially smaller rank.
+
+\paragraph{When the full support is necessary.}
+For comparison, write $K_n=\sum_x R_x$. Testing $k_n\le K_n-1$ permits every proper subset of words. By Eq.~\eqref{eq:guess}, this holds precisely when a measurement on the tensor products of the two purifying vectors can exclude at least one word with certainty at each outcome. Each word has strictly positive weight, so its weight no longer affects this decision. This is the state exclusion problem of Pusey, Barrett and Rudolph~\cite{pbr,exclude}, also characterized by decompositions of a Gram matrix~\cite{anti}. The known criterion, in terms of the inner product $\eta$, is
+\begin{align}
+ k_n<K_n\quad\Longleftrightarrow\quad
+ 2^{1/n}-1\le \sqrt{\frac{1-\eta}{1+\eta}} .
+\end{align}
+Indeed the two signal vectors of Sec.~S7 have coordinates $\cos(\theta/2),\pm\sin(\theta/2)$ with $\cos\theta=\eta$, giving the criterion of Ref.~\cite{exclude}, Sec.~VI. For $n=2$ this reproduces $\eta_b$. At the smaller budget $2D$ some triples are forbidden, leading to the weighted constraint at $\eta_a$.
+
+\end{document}
